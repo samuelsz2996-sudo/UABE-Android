@@ -16,7 +16,7 @@ jobs:
       - name: Instalar NDK compatible
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393"
-          sed -i 's/android {/android {\n    ndkVersion "25.1.8937393"/g' */build.gradle*
+          sed -i 's/android {/android {\n    ndkVersion = "25.1.8937393"/g' */build.gradle.kts
       - name: Dar permisos a Gradle
         run: chmod +x gradlew
       - name: Compilar APK
@@ -26,3 +26,4 @@ jobs:
         with:
           name: UABE-Android-APK
           path: app/build/outputs/apk/debug/*.apk
+
